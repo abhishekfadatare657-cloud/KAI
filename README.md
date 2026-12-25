@@ -1,50 +1,35 @@
-# KAI — Samurai Luxury PWA (Project Foundation)
+# KAI — Samurai Luxury (v1.0.0)
 
-This is the first runnable web-app foundation for KAI. It is a separate React + TypeScript Progressive Web App intended for Android phones and GitHub Pages hosting.
-
-## Current implementation
-- Responsive dark lacquer / imperial-gold visual shell.
-- Five-destination bottom navigation and More side drawer.
-- Home dashboard and quick-access cards.
-- Library import for images, GIFs and videos.
-- Imported file blobs stored in IndexedDB on the current browser/device.
-- Local media listing, search, basic favourite toggle and delete.
-- Basic video-library listing.
-- PWA manifest and service-worker shell caching.
-- Placeholder section pages for People, COMIEX, Games and Settings.
-
-## Important: this is not the completed KAI app
-The approved full scope is much larger. Performer profiles, COMIEX reader and series management, playable games, full video playback controls, subtitle translation, secure PIN lock, verified backup/restore, recycle-bin recovery, cloud sync, rich 3D scenes and full search/indexing are not implemented yet. The UI marks or documents some of these as pending. Do not treat this foundation as a production-ready release.
+A new, independent KAI PWA prototype. The uploaded REINA v1.0.4 archive was used as a reference for its single-page application structure, page containers, navigation patterns, card layouts, modal workflows and local media interactions. REINA's branding, adult-themed content, profiles, audio and data are not included.
 
 ## Run locally
-Install Node.js 20 or later, then:
-```bash
-npm install
-npm run dev
-```
-Open the local Vite URL on your device/browser.
+Serve this folder through HTTPS or localhost. For a quick local preview, use any static HTTP server and open the folder root. Do not open `index.html` using `file://`; service workers and browser storage APIs need a secure context.
 
-Build:
-```bash
-npm run build
-```
-The production files are written to `dist/`.
+## Deploy to GitHub Pages
+This is a no-build static PWA. Put the contents of this folder at the repository root and set GitHub Pages to deploy from the `main` branch / root. The relative paths are intended to work under a project URL such as `https://USERNAME.github.io/KAI/`.
 
-## Publish with GitHub Pages
-1. Create a new public GitHub repository named `kai-pwa`.
-2. Upload the contents of this project (not the enclosing ZIP folder).
-3. In repository Settings → Pages, select **GitHub Actions** as the build/deployment source.
-4. Add a workflow that installs dependencies, runs `npm run build`, and deploys `dist/` using the official GitHub Pages Actions.
-5. Because this project uses Vite with a relative base (`./`), it is configured for project-page paths.
+## Included in this prototype
+- KAI identity, mobile-first Samurai Luxury theme and five primary destinations: Home, People, Library, Search and More.
+- More hub with COMIEX, Games, Video Player, Settings & Control, Favourites, Recently Viewed, Downloads and Storage Management.
+- Cinematic hero artwork plus continuously animated CSS petals, mist and ember effects; a Reduce Motion option.
+- Add/delete basic people profiles; add COMIEX characters, comics, stories and series.
+- Import images, GIFs and videos into IndexedDB; media stays in browser-managed storage after the original gallery file is removed, subject to browser storage limits.
+- Basic image/GIF preview, GIF pause/play snapshot control, video playback, favourites, recent list and storage estimate.
+- Basic memory-match and number-guess mini games.
+- PWA manifest and service worker shell caching.
+- Settings for ambient motion, reduce motion, optional four-digit browser-side app gate, JSON data backup and restore.
 
-## Android phone workflow
-You can upload/extract/edit the source from a mobile browser or GitHub mobile app. A cloud development environment such as GitHub Codespaces can run the Node build, subject to account availability and usage limits. GitHub Pages hosting itself does not compile the project automatically without a configured workflow.
+## Important limitations — not a finished native Android app
+- This is a functional first prototype, not the full KAI feature roadmap.
+- IndexedDB is browser/site storage, not Android private app storage. Browser data clearing, eviction, uninstall or device reset can remove imported media. Back up important media separately.
+- The JSON backup currently covers profile/COMIEX/recent/settings data, not large imported media blobs.
+- The optional PIN is a browser-side gate, not device-level encryption or a secure Android lock.
+- People and COMIEX are starter collection managers; advanced profile tabs, comic reader, full story editor, series management, custom collections and rich search are not implemented yet.
+- Games are simple prototypes; achievements are display-only.
+- No real-time 3D environment or pre-rendered background video is included yet. Ambient motion is CSS-based for lighter mobile performance.
+- No Android APK is generated by this project.
 
-## Storage and privacy notes
-- IndexedDB media storage is local to the browser origin and profile. Browser storage may be cleared by the user or evicted by the browser under storage pressure.
-- This is not the same as a guaranteed Android private app directory. A PWA cannot promise media survives uninstall, browser-data clearing, or every device migration.
-- Cloud backup and account sync require a separate backend and explicit user authentication/consent.
-- The initial service worker caches the app shell and same-origin GET responses; it is not a complete offline media manager.
-
-## Design direction
-Obsidian / dark lacquer foundation, imperial gold brand accent, section accents in crimson, jade, sapphire, amethyst, bronze, sakura pink and teal. This project is independent of REINA and ROYALX.
+## Reference and preservation
+- Original uploaded `REINA_v1.0.4_COMIEX_GIF_PlayPause_Profile_Fix.zip` was not modified.
+- KAI uses its own `kai_*` localStorage keys and `kai_media_library_v1` IndexedDB database.
+- KAI contains no REINA user data migration.
