@@ -1,16 +1,133 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#090909" />
-    <meta name="description" content="KAI — Japanese Samurai Luxury personal media and collection library." />
-    <link rel="manifest" href="/KAI/manifest.webmanifest" />
-    <link rel="icon" href="/KAI/icons/kai.svg" type="image/svg+xml" />
-    <title>KAI — Samurai Luxury</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090807">
+<meta name="description" content="KAI — Japanese Samurai Luxury personal media and entertainment space.">
+<title>KAI — Samurai Luxury</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/kai-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="mist mist-one"></div><div class="mist mist-two"></div><div id="petals"></div><div class="embers"></div></div>
+<div class="app-shell">
+<header class="topbar">
+  <button class="brand" data-page="home" aria-label="KAI home"><span class="brand-mark">界</span><span><b>KAI</b><small>THE IMPERIAL REALM</small></span></button>
+  <div class="top-actions"><button class="icon-btn" id="globalSearchBtn" aria-label="Search">⌕</button><button class="icon-btn" id="moreBtn" aria-label="Open menu">☰</button></div>
+</header>
+<div class="app-layout">
+<aside class="sidebar">
+  <div class="side-label">THE IMPERIAL COLLECTION</div>
+  <nav id="mainNav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home"><span class="nav-symbol">⌂</span><span>Home</span></button>
+    <button class="nav-item" data-page="people"><span class="nav-symbol">♙</span><span>People</span></button>
+    <button class="nav-item" data-page="library"><span class="nav-symbol">▣</span><span>Library</span></button>
+    <button class="nav-item" data-page="search"><span class="nav-symbol">⌕</span><span>Search</span></button>
+    <button class="nav-item" data-page="more"><span class="nav-symbol">☰</span><span>More</span></button>
+  </nav>
+  <div class="sidebar-note"><span class="gold-dot"></span> YOUR PRIVATE REALM<small>Organise your world, your way</small></div>
+</aside>
+<main id="mainContent" class="main-content">
+<section class="page active" id="page-home">
+  <div class="hero">
+    <img src="./assets/kai-hero.png" alt="Cinematic Japanese castle and samurai beneath a moonlit sky">
+    <div class="hero-shade"></div><div class="hero-content">
+      <span class="eyebrow">JAPANESE SAMURAI LUXURY</span><h1>ENTER YOUR<br><em>IMPERIAL REALM</em></h1>
+      <p>A private world for people, stories, media and play.</p>
+      <div class="hero-actions"><button class="btn btn-gold" data-page="people">Explore People</button><button class="btn btn-glass" data-page="library">Open Library</button></div>
+    </div><div class="hero-caption">静寂 · STRENGTH · ELEGANCE</div>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">YOUR SPACE</span><h2>Realm Overview</h2></div><span class="status-chip"><i></i> LOCAL LIBRARY</span></div>
+  <div class="stat-grid">
+    <article class="stat-card"><span>PEOPLE</span><b id="peopleCount">0</b><small>Profiles in your realm</small></article>
+    <article class="stat-card"><span>MEDIA</span><b id="mediaCount">0</b><small>Saved on this device</small></article>
+    <article class="stat-card"><span>FAVOURITES</span><b id="favCount">0</b><small>Your selected items</small></article>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>Open a Realm</h2></div></div>
+  <div class="feature-grid">
+    <button class="feature-card" data-page="people"><span class="feature-icon crimson">♙</span><b>People</b><small>Profiles, portraits and collections</small><span class="feature-arrow">↗</span></button>
+    <button class="feature-card" data-page="library"><span class="feature-icon jade">▣</span><b>Media Library</b><small>Images, GIFs and videos</small><span class="feature-arrow">↗</span></button>
+    <button class="feature-card" data-page="comiex"><span class="feature-icon amethyst">✧</span><b>COMIEX</b><small>Characters, comics and stories</small><span class="feature-arrow">↗</span></button>
+    <button class="feature-card" data-page="games"><span class="feature-icon sapphire">✦</span><b>Games</b><small>Mini games and achievements</small><span class="feature-arrow">↗</span></button>
+    <button class="feature-card" data-page="video"><span class="feature-icon bronze">▶</span><b>Video Player</b><small>Play your local video collection</small><span class="feature-arrow">↗</span></button>
+    <button class="feature-card" data-page="settings"><span class="feature-icon teal">⚙</span><b>Settings & Control</b><small>Privacy, appearance and data</small><span class="feature-arrow">↗</span></button>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">CONTINUE YOUR JOURNEY</span><h2>Recently Viewed</h2></div><button class="text-btn" data-page="recent">View all</button></div>
+  <div id="homeRecent" class="media-grid compact-grid"><div class="empty-state">Your recently viewed items will appear here.</div></div>
+</section>
+
+<section class="page" id="page-people">
+ <div class="page-title"><span class="eyebrow">YOUR COLLECTION</span><h1>People</h1><p>Build profiles and organise portraits, GIFs, videos and notes.</p></div>
+ <div class="toolbar"><input id="peopleSearch" class="field" placeholder="Search people…"><button class="btn btn-gold" id="addPersonBtn">＋ Add Person</button></div>
+ <div id="peopleGrid" class="profile-grid"><div class="empty-state">No profiles yet. Add your first person.</div></div>
+ <div id="personDetail" class="panel hidden"></div>
+</section>
+
+<section class="page" id="page-library">
+ <div class="page-title"><span class="eyebrow">YOUR MEDIA VAULT</span><h1>Library</h1><p>Import media into KAI's browser-managed library on this device.</p></div>
+ <div class="library-tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="image">Images</button><button class="tab" data-filter="gif">GIFs</button><button class="tab" data-filter="video">Videos</button></div>
+ <div class="upload-panel"><div><b>Bring your media into KAI</b><small>Selected files are copied into IndexedDB storage, not merely linked to the gallery.</small></div><label class="btn btn-gold file-button">＋ Import Files<input id="mediaPicker" type="file" accept="image/*,video/*" multiple hidden></label></div>
+ <div id="libraryGrid" class="media-grid"><div class="empty-state">Your imported images, GIFs and videos will appear here.</div></div>
+</section>
+
+<section class="page" id="page-search">
+ <div class="page-title"><span class="eyebrow">FIND YOUR WAY</span><h1>Search</h1><p>Search across your KAI library and profiles.</p></div>
+ <input id="globalSearch" class="search-large" placeholder="Search people, images, GIFs and videos…">
+ <div id="searchResults" class="media-grid"><div class="empty-state">Start typing to search your collection.</div></div>
+</section>
+
+<section class="page" id="page-comiex">
+ <div class="page-title"><span class="eyebrow">CHARACTERS · COMICS · STORIES</span><h1>COMIEX</h1><p>A dedicated space for character profiles, comic collections and story series.</p></div>
+ <div class="subnav"><button class="tab active" data-comiex="characters">Characters</button><button class="tab" data-comiex="comics">Comics</button><button class="tab" data-comiex="stories">Stories</button><button class="tab" data-comiex="series">Series</button></div>
+ <div class="panel feature-intro"><span class="feature-icon amethyst">✧</span><div><b id="comiexHeading">Character Gallery</b><p id="comiexDescription">Create and organise your own fictional character profiles.</p></div><button class="btn btn-gold" id="addComiexBtn">＋ Add</button></div>
+ <div id="comiexContent" class="media-grid"><div class="empty-state">Your COMIEX collection is ready for content.</div></div>
+</section>
+
+<section class="page" id="page-games">
+ <div class="page-title"><span class="eyebrow">ARCADE & CHALLENGES</span><h1>Games</h1><p>Short challenges, scores and achievements.</p></div>
+ <div class="game-grid">
+  <article class="game-card"><div class="game-art">記</div><div><span class="eyebrow">MEMORY CHALLENGE</span><h3>Samurai Memory</h3><p>Match the symbols and test your memory.</p><button class="btn btn-gold" id="memoryStart">Play Game</button></div></article>
+  <article class="game-card"><div class="game-art jade">数</div><div><span class="eyebrow">QUICK THINKING</span><h3>Number Duel</h3><p>Find the target number in as few moves as possible.</p><button class="btn btn-outline" id="numberStart">Play Game</button></div></article>
+ </div>
+ <div id="gameStage" class="panel hidden"></div>
+ <div class="section-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>Achievements</h2></div></div><div class="achievement-row"><span>🏅 First Visit</span><span>🔒 Collector</span><span>🌸 Focus</span></div>
+</section>
+
+<section class="page" id="page-video">
+ <div class="page-title"><span class="eyebrow">CINEMA ROOM</span><h1>Video Player</h1><p>Choose an imported video to play with standard playback controls.</p></div>
+ <div id="videoStage" class="video-stage"><div class="empty-state">Import a video in Library, then select it here.</div></div>
+ <div id="videoList" class="media-grid compact-grid"></div>
+</section>
+
+<section class="page" id="page-favourites"><div class="page-title"><span class="eyebrow">YOUR SELECTED COLLECTION</span><h1>Favourites</h1></div><div id="favouritesGrid" class="media-grid"></div></section>
+<section class="page" id="page-recent"><div class="page-title"><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h1>Recently Viewed</h1></div><div id="recentGrid" class="media-grid"></div></section>
+<section class="page" id="page-downloads"><div class="page-title"><span class="eyebrow">OFFLINE COLLECTION</span><h1>Downloads</h1><p>Files imported into KAI are listed in your Library.</p></div><div id="downloadsGrid" class="media-grid"></div></section>
+<section class="page" id="page-storage"><div class="page-title"><span class="eyebrow">DEVICE SPACE</span><h1>Storage Management</h1><p>Review KAI's locally stored media.</p></div><div class="panel"><b id="storageCount">0 items</b><p id="storageInfo" class="muted">Storage usage is calculated from your imported files.</p><button class="btn btn-outline" id="refreshStorage">Refresh Storage</button></div></section>
+
+<section class="page" id="page-settings">
+ <div class="page-title"><span class="eyebrow">PERSONALISE YOUR REALM</span><h1>Settings & Control</h1><p>Manage appearance, privacy and local data.</p></div>
+ <div class="settings-list">
+  <article class="settings-card"><div><b>Ambient motion</b><small>Animated petals, mist and subtle particles.</small></div><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></article>
+  <article class="settings-card"><div><b>Reduce motion</b><small>Limit background movement on this device.</small></div><label class="switch"><input id="reduceMotion" type="checkbox"><span></span></label></article>
+  <article class="settings-card"><div><b>App Lock</b><small>Browser-side PIN gate. This is not device-level encryption.</small></div><label class="switch"><input id="lockToggle" type="checkbox"><span></span></label></article>
+  <article class="settings-card"><div><b>Set / change PIN</b><small>Set a four-digit PIN for the KAI app gate.</small></div><button class="btn btn-outline" id="setPinBtn">Set PIN</button></article>
+  <article class="settings-card"><div><b>Backup library</b><small>Export a backup of KAI profile and settings data. Large media files are not included yet.</small></div><button class="btn btn-outline" id="exportBackup">Export</button></article>
+  <article class="settings-card"><div><b>Restore library</b><small>Restore a KAI JSON backup.</small></div><label class="btn btn-outline file-button">Choose Backup<input id="restoreBackup" type="file" accept="application/json" hidden></label></article>
+  <article class="settings-card"><div><b>Clear imported media</b><small>Permanently delete media stored in this browser's KAI library.</small></div><button class="btn btn-danger" id="clearMedia">Clear Media</button></article>
+ </div>
+ <p class="notice">Storage note: browser-managed data can be removed if browser/site data is cleared, the browser evicts storage, or the app is uninstalled. Export backups regularly. This PWA does not yet provide native Android private-file storage.</p>
+</section>
+
+<section class="page" id="page-more"><div class="page-title"><span class="eyebrow">THE IMPERIAL MENU</span><h1>More</h1><p>Explore the other spaces in KAI.</p></div><div class="more-grid">
+ <button class="more-card" data-page="comiex">✧ <b>COMIEX</b><small>Characters, comics and stories</small></button><button class="more-card" data-page="games">✦ <b>Games</b><small>Arcade and achievements</small></button><button class="more-card" data-page="video">▶ <b>Video Player</b><small>Local video playback</small></button><button class="more-card" data-page="favourites">♡ <b>Favourites</b><small>Your saved items</small></button><button class="more-card" data-page="recent">◷ <b>Recently Viewed</b><small>Continue your journey</small></button><button class="more-card" data-page="downloads">⇩ <b>Downloads</b><small>Imported files</small></button><button class="more-card" data-page="storage">▤ <b>Storage Management</b><small>Review local storage</small></button><button class="more-card" data-page="settings">⚙ <b>Settings & Control</b><small>Manage KAI</small></button>
+</div></section>
+</main>
+</div>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="people">♙<small>People</small></button><button data-page="library">▣<small>Library</small></button><button data-page="search">⌕<small>Search</small></button><button data-page="more">☰<small>More</small></button></nav>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<div id="lockGate" class="lock-gate hidden"><div class="lock-card"><div class="brand-mark">界</div><span class="eyebrow">KAI · SECURE ACCESS</span><h2>Welcome Back</h2><p>Enter your four-digit PIN to continue.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="btn btn-gold full" id="unlockBtn">Unlock KAI</button><small id="unlockMessage"></small></div></div>
+<script src="./app.js"></script>
+</body></html>
