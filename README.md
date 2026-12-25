@@ -33,3 +33,62 @@ This is a no-build static PWA. Put the contents of this folder at the repository
 - Original uploaded `REINA_v1.0.4_COMIEX_GIF_PlayPause_Profile_Fix.zip` was not modified.
 - KAI uses its own `kai_*` localStorage keys and `kai_media_library_v1` IndexedDB database.
 - KAI contains no REINA user data migration.
+
+## KAI v1.0.1 — Featured People directory
+
+This update adds 50 preloaded, non-ranked public adult-entertainment performer profile cards to the People section. The profiles are seeded locally on first launch and merged with any existing personal profiles without replacing them. Each featured profile starts with a text/initial avatar; no unlicensed portrait images or external media are bundled. Users can add personal profiles and attach their own media through the existing KAI library workflow.
+
+Featured directory (editorial selection, not a definitive popularity ranking):
+
+1. Mia Khalifa
+2. Angela White
+3. Riley Reid
+4. Abella Danger
+5. Lana Rhoades
+6. Mia Malkova
+7. Jenna Jameson
+8. Sasha Grey
+9. Lisa Ann
+10. Alexis Texas
+11. Eva Elfie
+12. Yua Mikami
+13. Sunny Leone
+14. Asa Akira
+15. Tori Black
+16. Kendra Lust
+17. Dani Daniels
+18. Brandi Love
+19. Nicole Aniston
+20. Adriana Chechik
+21. Remy Lacroix
+22. Stoya
+23. Belladonna
+24. Tera Patrick
+25. Nina Hartley
+26. Stormy Daniels
+27. Kayden Kross
+28. Valentina Nappi
+29. Little Caprice
+30. Anissa Kate
+31. Eva Angelina
+32. Nikki Benz
+33. Violet Myers
+34. Blake Blossom
+35. Emily Willis
+36. Bonnie Rotten
+37. Aaliyah Hadid
+38. Jenna Haze
+39. Gianna Michaels
+40. Hitomi Tanaka
+41. Sora Aoi
+42. Yui Hatano
+43. Maria Ozawa
+44. Vanna Bardot
+45. Cherie DeVille
+46. Phoenix Marie
+47. Brigitte Lahaie
+48. Clara Morgane
+49. Katsuni
+50. Sophie Dee
+
+This directory is an initial curated starter set, not a live ranking. KAI does not automatically fetch performer photos or adult media.
