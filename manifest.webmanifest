@@ -1,0 +1,12 @@
+{
+  "name": "KAI — Samurai Luxury",
+  "short_name": "KAI",
+  "description": "Your personal Samurai Luxury media library.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "orientation": "portrait",
+  "icons": [{ "src": "./icons/kai.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,44 +1,50 @@
-# KAI — Japanese Samurai Luxury Android App
+# KAI — Samurai Luxury PWA (Project Foundation)
 
-KAI is an independent Android application project. It does not modify or depend on REINA or ROYALX.
+This is the first runnable web-app foundation for KAI. It is a separate React + TypeScript Progressive Web App intended for Android phones and GitHub Pages hosting.
 
-## Current project status
+## Current implementation
+- Responsive dark lacquer / imperial-gold visual shell.
+- Five-destination bottom navigation and More side drawer.
+- Home dashboard and quick-access cards.
+- Library import for images, GIFs and videos.
+- Imported file blobs stored in IndexedDB on the current browser/device.
+- Local media listing, search, basic favourite toggle and delete.
+- Basic video-library listing.
+- PWA manifest and service-worker shell caching.
+- Placeholder section pages for People, COMIEX, Games and Settings.
 
-This repository is a **GitHub-ready Android foundation / functional UI prototype**, not a finished production release. It includes:
-- Jetpack Compose app shell and five-destination bottom navigation (Home, People, Library, Search, More)
-- More side drawer with COMIEX, Games, Video Player, Settings & Control and utility shortcuts
-- Obsidian / lacquer dark theme with imperial gold and section accent colours
-- Home dashboard prototype and dedicated section landing screens
-- Settings toggles persisted with Android Preferences DataStore
-- Android photo/video picker integration for selecting media (copy-to-private-library workflow is a planned next implementation)
-- Basic project structure, build configuration and GitHub files
+## Important: this is not the completed KAI app
+The approved full scope is much larger. Performer profiles, COMIEX reader and series management, playable games, full video playback controls, subtitle translation, secure PIN lock, verified backup/restore, recycle-bin recovery, cloud sync, rich 3D scenes and full search/indexing are not implemented yet. The UI marks or documents some of these as pending. Do not treat this foundation as a production-ready release.
 
-The full approved feature scope (performer and character management, comic reader, games, robust media library/import-copy, video playback/subtitles/translations, PIN lock, backups/restore, recycle bin, etc.) is documented in `docs/FEATURE-ROADMAP.md`. Those features are **not yet fully implemented**. Do not treat this prototype as a production-ready app.
+## Run locally
+Install Node.js 20 or later, then:
+```bash
+npm install
+npm run dev
+```
+Open the local Vite URL on your device/browser.
 
-## Requirements
+Build:
+```bash
+npm run build
+```
+The production files are written to `dist/`.
 
-- Android Studio Ladybug or newer
-- JDK 17
-- Android SDK 35
-- Gradle 8.9 (Android Gradle Plugin 8.7.3)
+## Publish with GitHub Pages
+1. Create a new public GitHub repository named `kai-pwa`.
+2. Upload the contents of this project (not the enclosing ZIP folder).
+3. In repository Settings → Pages, select **GitHub Actions** as the build/deployment source.
+4. Add a workflow that installs dependencies, runs `npm run build`, and deploys `dist/` using the official GitHub Pages Actions.
+5. Because this project uses Vite with a relative base (`./`), it is configured for project-page paths.
 
-## Open and run
+## Android phone workflow
+You can upload/extract/edit the source from a mobile browser or GitHub mobile app. A cloud development environment such as GitHub Codespaces can run the Node build, subject to account availability and usage limits. GitHub Pages hosting itself does not compile the project automatically without a configured workflow.
 
-1. Download or clone this repository.
-2. Open the `KAI-Android` folder in Android Studio.
-3. Allow Gradle sync to complete.
-4. Run the `app` configuration on an Android 8.0+ device/emulator.
+## Storage and privacy notes
+- IndexedDB media storage is local to the browser origin and profile. Browser storage may be cleared by the user or evicted by the browser under storage pressure.
+- This is not the same as a guaranteed Android private app directory. A PWA cannot promise media survives uninstall, browser-data clearing, or every device migration.
+- Cloud backup and account sync require a separate backend and explicit user authentication/consent.
+- The initial service worker caches the app shell and same-origin GET responses; it is not a complete offline media manager.
 
-The Android Gradle wrapper scripts are included. If the wrapper JAR is absent in your checkout, use Android Studio's Gradle tooling or regenerate it with `gradle wrapper --gradle-version 8.9`.
-
-## GitHub upload
-
-Create a new empty GitHub repository named `KAI-Android`, then upload/push the contents of this folder. Never add signing keys, passwords, local.properties or private media to Git.
-
-## Privacy and media note
-
-The app currently uses Android's system Photo Picker. A selected URI is not yet copied into KAI-managed private storage. The approved persistent media-copy workflow must be completed before claiming imported media survives deletion of the gallery original. Likewise, the full app-lock/PIN, backup/restore and other roadmap systems remain future implementation work.
-
-## License
-
-No license has been selected. Add a license only after deciding how you want others to use the source.
+## Design direction
+Obsidian / dark lacquer foundation, imperial gold brand accent, section accents in crimson, jade, sapphire, amethyst, bronze, sakura pink and teal. This project is independent of REINA and ROYALX.
