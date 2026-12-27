@@ -1,18 +1,12 @@
 {
-  "name": "KAI \u2014 Samurai Luxury",
+  "name": "KAI — Samurai Luxury",
   "short_name": "KAI",
-  "description": "A private Japanese Samurai Luxury media and entertainment realm.",
+  "description": "Your personal Samurai Luxury media library.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090807",
-  "theme_color": "#090807",
-  "icons": [
-    {
-      "src": "./assets/kai-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "orientation": "portrait",
+  "icons": [{ "src": "./icons/kai.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
