@@ -1,6 +1,6 @@
 # KAI Feature Roadmap
 
-## Prototype delivered (v1.0.3)
+## Prototype delivered
 - [x] Five-destination mobile navigation and More hub
 - [x] Samurai Luxury dark/gold UI with section accent colours
 - [x] Animated ambient petals, mist and embers with reduced-motion controls

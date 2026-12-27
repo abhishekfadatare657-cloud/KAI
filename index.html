@@ -68,14 +68,13 @@
 <section class="page" id="page-library">
  <div class="page-title"><span class="eyebrow">YOUR MEDIA VAULT</span><h1>Library</h1><p>Import media into KAI's browser-managed library on this device.</p></div>
  <div class="library-tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="image">Images</button><button class="tab" data-filter="gif">GIFs</button><button class="tab" data-filter="video">Videos</button></div>
- <div class="upload-panel library-imports"><div><b>Bring your media into KAI</b><small>Each category has its own importer. Imported files are stored once in KAI-managed IndexedDB storage.</small></div><div class="library-import-actions"><label class="btn btn-gold file-button">＋ Import Images<input id="imagePicker" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp" multiple hidden></label><label class="btn btn-outline file-button">＋ Import GIFs<input id="gifPicker" type="file" accept="image/gif,.gif" multiple hidden></label><label class="btn btn-outline file-button">＋ Import Videos<input id="videoPicker" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv" multiple hidden></label></div><input id="mediaPicker" type="file" accept="image/*,video/*,.gif" multiple hidden></div>
+ <div class="upload-panel"><div><b>Bring your media into KAI</b><small>Selected files are copied into KAI-managed IndexedDB storage. Use Assign to Dossier on any item to link it to performer profiles.</small></div><label class="btn btn-gold file-button">＋ Import Files<input id="mediaPicker" type="file" accept="image/*,video/*" multiple hidden></label></div>
  <div id="libraryGrid" class="media-grid"><div class="empty-state">Your imported images, GIFs and videos will appear here.</div></div>
 </section>
 
 <section class="page" id="page-search">
  <div class="page-title"><span class="eyebrow">FIND YOUR WAY</span><h1>Search</h1><p>Search across your KAI library and profiles.</p></div>
  <input id="globalSearch" class="search-large" placeholder="Search people, images, GIFs and videos…">
- <div class="library-tabs search-filters"><button class="tab active" data-search-filter="all">All</button><button class="tab" data-search-filter="people">People</button><button class="tab" data-search-filter="image">Images</button><button class="tab" data-search-filter="gif">GIFs</button><button class="tab" data-search-filter="video">Videos</button></div>
  <div id="searchResults" class="media-grid"><div class="empty-state">Start typing to search your collection.</div></div>
 </section>
 
