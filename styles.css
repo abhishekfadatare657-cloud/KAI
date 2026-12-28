@@ -59,3 +59,25 @@ body.dossier-open{overflow:hidden}
 .assigned-cover img{width:100%;aspect-ratio:3/4;object-fit:cover}
 #heroBannerImage{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:650px){.profile-grid,.character-grid,.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dossier-heading{align-items:flex-start;gap:13px;padding:12px}.dossier-heading img{width:112px;height:145px}.dossier-top .eyebrow{font-size:8px}.pdf-toolbar{gap:5px;padding:7px}.pdf-toolbar .btn{padding:8px;font-size:10px}}
+
+/* KAI final dossier presentation: immersive full-viewport profile pages */
+.kai-dossier{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:120;overflow-x:hidden;overflow-y:auto;padding:clamp(14px,2.4vw,30px) clamp(14px,3vw,42px) calc(30px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -8%,#392516 0%,#17100b 38%,#080706 78%);overscroll-behavior:contain}
+.dossier-top{width:100%;max-width:none;margin:0 auto clamp(14px,2vh,24px);min-height:46px}
+.dossier-heading{width:100%;max-width:none;min-height:min(43vh,470px);margin:0 auto clamp(16px,2.5vh,28px);padding:clamp(16px,3vw,34px);display:grid;grid-template-columns:minmax(230px, min(34vw,390px)) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px);border-radius:18px;background:linear-gradient(115deg,#2a1c11ed,#100d0bf5 72%);box-shadow:0 22px 70px #0007,inset 0 1px #fff1}
+.dossier-heading img{width:100%;height:clamp(280px,42vh,520px);max-height:none;object-fit:cover;object-position:center;border-radius:12px;border:1px solid #b18a4a;box-shadow:0 12px 35px #0008;background:#0b0907}
+.dossier-heading>div{min-width:0}
+.dossier-heading h1{font-size:clamp(30px,5vw,62px);line-height:1.08;overflow-wrap:anywhere}
+.dossier-heading p{font-size:clamp(12px,1.2vw,16px);margin-top:12px}
+.dossier-tabs{width:100%;max-width:none;margin:0 auto 20px;gap:9px;padding:0 0 10px;border-bottom:1px solid #74562d;overflow-x:auto;scrollbar-width:thin}
+.dossier-tabs .tab{flex:0 0 auto;padding:11px 20px;font-size:11px;letter-spacing:.04em}
+.dossier-body{width:100%;max-width:none;margin:0 auto;min-height:32vh;padding-bottom:24px}
+.dossier-body>.panel{width:100%;min-height:260px;padding:clamp(18px,3vw,34px);border-radius:14px}
+.dossier-body .panel h2{font:600 clamp(22px,3vw,34px) Cinzel,serif;color:var(--gold2)}
+.dossier-body .panel p{max-width:1000px;line-height:1.8}
+.dossier-body .assigned-comics{grid-template-columns:repeat(auto-fill,minmax(min(220px,42vw),1fr));gap:16px}
+.dossier-body .assigned-cover{padding:10px;text-align:left}
+.dossier-body .assigned-cover img,.dossier-body .cover-placeholder{max-height:52vh}
+.kai-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:180;max-width:min(92vw,520px);padding:12px 18px;border:1px solid #b18a4a;border-radius:10px;background:#17120df2;color:#f3dfb6;box-shadow:0 12px 40px #0009;font-size:12px;text-align:center;opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.kai-toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.kai-dossier{padding:calc(10px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}.dossier-top{margin-bottom:12px}.dossier-heading{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;padding:12px;margin-bottom:15px}.dossier-heading img{width:100%;height:min(54vh,520px);object-fit:cover;object-position:center 30%}.dossier-heading h1{font-size:clamp(26px,8vw,42px)}.dossier-heading p{margin:7px 0 0}.dossier-tabs{margin-bottom:14px}.dossier-tabs .tab{padding:10px 15px}.dossier-body>.panel{min-height:220px;padding:17px}.dossier-body .assigned-comics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(min-width:1200px){.dossier-heading{grid-template-columns:minmax(320px,420px) minmax(0,1fr)}.dossier-body .assigned-comics{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
