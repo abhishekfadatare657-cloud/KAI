@@ -34,3 +34,28 @@
 .assigned-cover img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .assign-list{display:grid;gap:10px;max-height:55vh;overflow:auto}.assign-list label{display:flex;gap:8px;align-items:center;color:var(--text)}
 #heroBannerImage{display:block}
+
+/* Full-screen profile dossiers and PDF reader */
+.profile-grid,.character-grid,.comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kai-dossier{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 0%,#2a1b10,#080706 65%);color:var(--text);overflow:auto;padding:18px max(16px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom));}
+body.dossier-open{overflow:hidden}
+.dossier-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto 18px}
+.dossier-heading{max-width:1100px;margin:0 auto 18px;display:flex;align-items:center;gap:20px;padding:18px;border:1px solid #765a30;border-radius:14px;background:linear-gradient(120deg,#21170f,#100d09)}
+.dossier-heading img{width:clamp(100px,22vw,190px);height:clamp(125px,27vw,230px);object-fit:cover;border:1px solid #a17a3e;border-radius:9px;background:#100d09}
+.dossier-heading h1{font:600 clamp(22px,4vw,36px) Cinzel,serif;color:var(--gold2);margin:0}
+.dossier-tabs{max-width:1100px;margin:0 auto 16px;padding-bottom:5px}
+.dossier-body{max-width:1100px;margin:0 auto}
+.dossier-body>.panel{padding:20px}
+.kai-paste-backdrop{position:fixed;inset:0;z-index:140;background:#000c;display:grid;place-items:center;padding:18px}
+.kai-paste-card{position:relative;width:min(480px,100%);padding:24px;border:1px solid #a17a3e;border-radius:14px;background:#17120d;box-shadow:0 20px 80px #000}
+.kai-paste-card h2{font:600 22px Cinzel,serif;color:var(--gold2)}
+.paste-target{min-height:110px;display:grid;place-items:center;text-align:center;padding:16px;margin:16px 0;border:1px dashed #a17a3e;border-radius:10px;background:#0b0907;color:#cbb88f;outline:none}
+.paste-target:focus{border-color:#e6c47f;box-shadow:0 0 0 2px #b8873f33}
+.kai-pdf-reader{position:fixed;inset:0;z-index:130;background:#080706;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.pdf-toolbar{min-height:54px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #765a30;color:var(--gold2);overflow:auto}
+.pdf-toolbar b{flex:1;min-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kai-pdf-reader iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
+.cover-placeholder{display:grid;place-items:center;width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,#372419,#100b08);color:#e6c47f}
+.assigned-cover img{width:100%;aspect-ratio:3/4;object-fit:cover}
+#heroBannerImage{width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:650px){.profile-grid,.character-grid,.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dossier-heading{align-items:flex-start;gap:13px;padding:12px}.dossier-heading img{width:112px;height:145px}.dossier-top .eyebrow{font-size:8px}.pdf-toolbar{gap:5px;padding:7px}.pdf-toolbar .btn{padding:8px;font-size:10px}}

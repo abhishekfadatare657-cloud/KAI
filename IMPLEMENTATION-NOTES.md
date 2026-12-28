@@ -22,3 +22,14 @@ The PDF reading surface uses the browser's built-in PDF viewer. Its controls and
 The source archive does not include installed Node dependencies or a complete Gradle wrapper distribution, so a full Vite/Android build could not be run in this environment. JavaScript syntax was checked with Node. Device-level interaction, clipboard permission, image-picker, PDF permission and restart tests remain required.
 
 This update is therefore a targeted PWA implementation, not a claim that every issue across all three application implementations is fixed.
+
+
+## KAI profile, image persistence and COMIEX update
+
+- People and COMIEX character portraits open dedicated full-screen dossier views with horizontal tabs. People tabs: Overview, Images, GIFs, Videos, About. Character tabs: Overview, Comics, About.
+- Profile portrait paste supports the browser paste event and the Clipboard API where available, with an image-picker fallback. Portraits and comic cover images are stored as Blob records in IndexedDB, not temporary object URLs or localStorage data URLs.
+- Home hero replacement is stored in IndexedDB and restored on launch.
+- COMIEX comics use a two-column cover grid, editable cover images and multi-character assignment.
+- PDF import uses persistent file handles when the browser supports the File System Access API. In browsers without persistent handles, a local IndexedDB PDF copy is used as a compatibility fallback; this fallback does not meet a strict no-copy/original-path-only requirement.
+- The PDF is displayed in a full-screen reader using the browser's built-in PDF controls.
+- The native Compose Android application in MainActivity.kt remains the pre-existing prototype and is not wired to this PWA implementation. These changes therefore apply to the standalone HTML/PWA implementation, not to a compiled native Android APK.
