@@ -14,3 +14,23 @@
 
 
 .directory-note{display:flex;align-items:center;gap:12px;padding:13px 15px;margin:-3px 0 16px;border:1px solid #a17a3e66;border-radius:10px;background:linear-gradient(100deg,#281b10,#120e0a);color:#e9d4a6}.directory-note>span{font-size:22px;color:#e7c47d}.directory-note b{display:block;font:600 12px Cinzel,serif;letter-spacing:.12em}.directory-note small{display:block;margin-top:4px;color:#b5a58a;font-size:10px}.directory-note strong{margin-left:auto;white-space:nowrap;font:600 9px Cinzel,serif;letter-spacing:.1em;color:#e6c47f}.profile-copy{min-width:0}.profile-tag{display:inline-block;margin:7px 0 3px;padding:4px 6px;border:1px solid #8d6b35;border-radius:20px;color:#e4c17c;font-size:8px;letter-spacing:.1em}.profile-tag.custom{border-color:#527a68;color:#a8d0b8}.detail-kicker{font:600 9px Cinzel,serif;letter-spacing:.18em;color:#d4ad64;margin-bottom:7px}.profile-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.profile-detail-grid>div{padding:12px;border:1px solid #72572f66;border-radius:8px;background:#100d09}.profile-detail-grid small{display:block;color:#ad9c80;font-size:8px;letter-spacing:.1em}.profile-detail-grid b{display:block;margin-top:5px;color:#f0d9a8;font-size:11px}
+
+/* KAI profile dossier and comic-cover grid additions */
+.kai-portrait-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-width:0}
+.kai-portrait-card .portrait-open{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.portrait-image{width:100%;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 40% 30%,#584027,#17100b 72%);color:#efd49a;font:700 34px Cinzel,serif}
+.portrait-image img{width:100%;height:100%;object-fit:cover}
+.kai-portrait-card .portrait-open>b{padding:0 11px;font:600 13px Cinzel,serif;min-height:32px}
+.portrait-actions{display:flex;gap:7px;padding:10px;flex-wrap:wrap}
+.portrait-actions .tiny{flex:1;min-width:0;white-space:normal}
+.inner-profile-portrait{display:block;width:min(100%,320px);max-height:52vh;object-fit:contain;margin:12px auto;border:1px solid #876632;border-radius:10px}
+.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.comic-cover{width:100%;aspect-ratio:3/4;border:0;display:grid;place-items:center;background:linear-gradient(145deg,#372419,#100b08);color:#e6c47f;font:600 22px Cinzel,serif;overflow:hidden}
+.comic-cover img{width:100%;height:100%;object-fit:cover}
+.pdf-reader{height:min(72vh,760px);background:#080706;border:1px solid #70552e;border-radius:9px;overflow:hidden}
+.pdf-reader iframe{width:100%;height:100%;border:0;background:#fff}
+.assigned-comics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.assigned-cover{display:flex;flex-direction:column;gap:6px;border:1px solid #70552e;border-radius:8px;background:#100d09;color:#ead4a5;padding:7px;overflow:hidden}
+.assigned-cover img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.assign-list{display:grid;gap:10px;max-height:55vh;overflow:auto}.assign-list label{display:flex;gap:8px;align-items:center;color:var(--text)}
+#heroBannerImage{display:block}

@@ -7,7 +7,7 @@
 <meta name="description" content="KAI — Japanese Samurai Luxury personal media and entertainment space.">
 <title>KAI — Samurai Luxury</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/kai-mark.svg" type="image/svg+xml">
+<link rel="icon" href="./kai-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -32,7 +32,7 @@
 <main id="mainContent" class="main-content">
 <section class="page active" id="page-home">
   <div class="hero">
-    <img src="./assets/kai-hero.png" alt="Cinematic Japanese castle and samurai beneath a moonlit sky">
+    <img src="./kai-hero.png" id="heroBannerImage" alt="Cinematic Japanese castle and samurai beneath a moonlit sky">
     <div class="hero-shade"></div><div class="hero-content">
       <span class="eyebrow">JAPANESE SAMURAI LUXURY</span><h1>ENTER YOUR<br><em>IMPERIAL REALM</em></h1>
       <p>A private world for people, stories, media and play.</p>
@@ -82,7 +82,7 @@
 <section class="page" id="page-comiex">
  <div class="page-title"><span class="eyebrow">CHARACTERS · COMICS · STORIES</span><h1>COMIEX</h1><p>A dedicated space for character profiles, comic collections and story series.</p></div>
  <div class="subnav"><button class="tab active" data-comiex="characters">Characters</button><button class="tab" data-comiex="comics">Comics</button><button class="tab" data-comiex="stories">Stories</button><button class="tab" data-comiex="series">Series</button></div>
- <div class="panel feature-intro"><span class="feature-icon amethyst">✧</span><div><b id="comiexHeading">Character Gallery</b><p id="comiexDescription">Create and organise your own fictional character profiles.</p></div><button class="btn btn-gold" id="addComiexBtn">＋ Add</button></div>
+ <div class="panel feature-intro"><span class="feature-icon amethyst">✧</span><div><b id="comiexHeading">Character Gallery</b><p id="comiexDescription">Create and organise your own fictional character profiles.</p></div><button class="btn btn-gold" id="addComiexBtn">＋ Add</button><button class="btn btn-outline hidden" id="importComicBtn">＋ Import Comic PDF</button></div>
  <div id="comiexContent" class="media-grid"><div class="empty-state">Your COMIEX collection is ready for content.</div></div>
 </section>
 
@@ -110,6 +110,7 @@
 <section class="page" id="page-settings">
  <div class="page-title"><span class="eyebrow">PERSONALISE YOUR REALM</span><h1>Settings & Control</h1><p>Manage appearance, privacy and local data.</p></div>
  <div class="settings-list">
+  <article class="settings-card"><div><b>Change Hero Banner</b><small>Choose a new image for the Home hero banner. The selection is saved on this device.</small></div><label class="btn btn-outline file-button">Choose Image<input id="heroBannerPicker" type="file" accept="image/*" hidden></label></article>
   <article class="settings-card"><div><b>Ambient motion</b><small>Animated petals, mist and subtle particles.</small></div><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></article>
   <article class="settings-card"><div><b>Reduce motion</b><small>Limit background movement on this device.</small></div><label class="switch"><input id="reduceMotion" type="checkbox"><span></span></label></article>
   <article class="settings-card"><div><b>App Lock</b><small>Browser-side PIN gate. This is not device-level encryption.</small></div><label class="switch"><input id="lockToggle" type="checkbox"><span></span></label></article>

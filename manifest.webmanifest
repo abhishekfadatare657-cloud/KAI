@@ -9,7 +9,7 @@
   "theme_color": "#090807",
   "icons": [
     {
-      "src": "./assets/kai-mark.svg",
+      "src": "./kai-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
