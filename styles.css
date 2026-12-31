@@ -128,3 +128,14 @@ body.assign-screen-open{overflow:hidden}.assign-screen-top{display:flex;align-it
 .pot-setting-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pot-setting-status{display:block;margin-top:5px;color:#d9b66e;font-size:10px}
 @media(max-width:650px){.pot-profile-banner{gap:9px;padding:11px 8px}.pot-profile-banner b{font-size:10px}.pot-profile-banner small{font-size:9px}.pot-card-ribbon{font-size:7px;padding:4px 6px}.pot-dossier-actions{justify-content:center}.pot-winner-card:after{animation:none}}
 .pot-award-summary{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border:1px solid #9b753c;border-radius:10px;background:linear-gradient(110deg,#30200d,#120e09)}.pot-award-summary>span{font-size:27px;color:#f2d18a}.pot-award-summary b,.pot-award-summary small{display:block}.pot-award-summary b{color:#f2d18a}.pot-award-summary small{margin-top:4px;color:#c6ae80}.pot-award-history{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid #765a30}.pot-award-history>b{color:#e8cc8c}.pot-award-history small{color:#bca77e}
+
+/* POT update: give every performer dossier more vertical reading space without enlarging its portrait or changing global app backgrounds. */
+body.person-dossier-open .kai-dossier{padding-bottom:calc(15vh + env(safe-area-inset-bottom));}
+body.person-dossier-open .dossier-content{padding-bottom:clamp(100px,16vh,220px);}
+body.person-dossier-open .dossier-heading{margin-bottom:clamp(24px,5vh,56px);}
+body.person-dossier-open .dossier-tabs{margin-top:clamp(18px,3vh,34px);margin-bottom:clamp(22px,4vh,42px);}
+body.person-dossier-open .dossier-body{min-height:55vh;padding-bottom:clamp(70px,12vh,150px);}
+body.person-dossier-open .dossier-body>.panel{min-height:38vh;margin-bottom:clamp(28px,5vh,56px);}
+@media(max-width:700px){body.person-dossier-open .kai-dossier{padding-bottom:calc(18vh + env(safe-area-inset-bottom));}body.person-dossier-open .dossier-content{padding-bottom:18vh}body.person-dossier-open .dossier-heading{margin-bottom:28px}body.person-dossier-open .dossier-tabs{margin-top:18px;margin-bottom:24px}body.person-dossier-open .dossier-body{min-height:48vh;padding-bottom:15vh}body.person-dossier-open .dossier-body>.panel{min-height:320px;margin-bottom:32px}}
+.pot-award-datetime{display:flex;flex-direction:column;gap:4px;margin:12px auto 16px;color:#d9c18f;font-size:11px;line-height:1.5}.pot-award-datetime span{color:#e8c578;text-transform:uppercase;letter-spacing:.12em;font-size:9px}.pot-award-datetime b{color:#f3dfb6;font-weight:600}.pot-current-card>.pot-award-datetime{width:max-content;max-width:100%;padding:10px 18px;border:1px solid #8c6a3666;border-radius:9px;background:#0b0907a8}
+#potSetWinner:disabled{opacity:.8;cursor:default;filter:saturate(.7)}
