@@ -60,10 +60,18 @@
 
 <section class="page" id="page-people">
  <div class="page-title"><span class="eyebrow">THE IMPERIAL DIRECTORY</span><h1>People</h1><p>Explore 20 featured performer profiles, then build your own private collections.</p></div>
- <div class="toolbar"><input id="peopleSearch" class="field" placeholder="Search featured profiles…"><button class="btn btn-gold" id="addPersonBtn">＋ Add Person</button></div>
+ <div class="toolbar"><input id="peopleSearch" class="field" placeholder="Search featured profiles…"><button class="btn btn-outline" id="potWinnersBtn">♛ Winners</button><button class="btn btn-gold" id="addPersonBtn">＋ Add Person</button></div>
  <div class="directory-note"><span>✦</span><div><b>THE FEATURED DIRECTORY</b><small>Curated international names · Non-ranked directory · 18+ section</small></div><strong id="featuredPeopleCount">20 PROFILES</strong></div>
  <div id="peopleGrid" class="profile-grid"><div class="empty-state">No profiles yet. Add your first person.</div></div>
  <div id="personDetail" class="panel hidden"></div>
+</section>
+
+<section class="page" id="page-winners">
+ <div class="page-title"><span class="eyebrow">THE IMPERIAL HONOUR ROLL</span><h1>POT Winners</h1><p>Current champion and previous POT award recipients.</p></div>
+ <div class="winners-toolbar"><button class="btn btn-outline" data-page="people">← Back to People</button></div>
+ <div id="potCurrentWinner"></div>
+ <div class="section-heading"><div><span class="eyebrow">THE RECORD</span><h2>Previous Winners</h2></div></div>
+ <div id="potWinnerHistory" class="profile-grid"></div>
 </section>
 
 <section class="page" id="page-library">
@@ -113,6 +121,7 @@
  <div class="settings-list">
   <article class="settings-card"><div><b>Change Hero Banner</b><small>Choose a new image for the Home hero banner. The selection is saved on this device.</small></div><label class="btn btn-outline file-button">Choose Image<input id="heroBannerPicker" type="file" accept="image/*" hidden></label></article>
   <article class="settings-card"><div><b>Ambient motion</b><small>Animated petals, mist and subtle particles.</small></div><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></article>
+  <article class="settings-card"><div><b>Change Winner GIFs</b><small>Choose the animated background used only on the current POT winner's full-screen inner profile. Your selection is saved on this device.</small><small id="potAnimationStatus" class="pot-setting-status">Default Golden Sakura animation</small></div><div class="pot-setting-actions"><label class="btn btn-outline file-button">Choose GIF / Video<input id="potAnimationPicker" type="file" accept="image/gif,video/mp4,video/webm,video/ogg" hidden></label><button class="btn btn-outline" id="potAnimationReset" type="button">Reset</button></div></article>
   <article class="settings-card"><div><b>Reduce motion</b><small>Limit background movement on this device.</small></div><label class="switch"><input id="reduceMotion" type="checkbox"><span></span></label></article>
   <article class="settings-card"><div><b>App Lock</b><small>Browser-side PIN gate. This is not device-level encryption.</small></div><label class="switch"><input id="lockToggle" type="checkbox"><span></span></label></article>
   <article class="settings-card"><div><b>Set / change PIN</b><small>Set a four-digit PIN for the KAI app gate.</small></div><button class="btn btn-outline" id="setPinBtn">Set PIN</button></article>
