@@ -140,21 +140,5 @@ body.person-dossier-open .dossier-body>.panel{min-height:38vh;margin-bottom:clam
 .pot-award-datetime{display:flex;flex-direction:column;gap:4px;margin:12px auto 16px;color:#d9c18f;font-size:11px;line-height:1.5}.pot-award-datetime span{color:#e8c578;text-transform:uppercase;letter-spacing:.12em;font-size:9px}.pot-award-datetime b{color:#f3dfb6;font-weight:600}.pot-current-card>.pot-award-datetime{width:max-content;max-width:100%;padding:10px 18px;border:1px solid #8c6a3666;border-radius:9px;background:#0b0907a8}
 #potSetWinner:disabled{opacity:.8;cursor:default;filter:saturate(.7)}
 
-
-/* Young Stars directory and dedicated POT winner-animation chooser. */
-.young-stars-heading{margin-top:34px;padding-top:20px;border-top:1px solid #765a303d}
-.young-stars-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}
-.young-stars-heading>strong{color:var(--gold2);font:700 10px Cinzel,serif;letter-spacing:.1em}
-.pot-card-katana{position:absolute;z-index:4;right:10px;top:34px;color:#f2d18a;font-size:15px;filter:drop-shadow(0 0 7px #e9bd5a)}
-.winner-animation-options{display:grid;gap:18px;max-width:980px}
-.winner-animation-option{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:22px;align-items:center;padding:18px;border:1px solid #624a27;border-radius:14px;background:linear-gradient(120deg,#1d170f,#100d09);transition:border-color .2s,box-shadow .2s}
-.winner-animation-option.selected{border-color:#e2bd68;box-shadow:0 0 0 1px #a8782b66,0 0 25px #d6a84b22}
-.winner-animation-preview{height:220px;overflow:hidden;border:1px solid #98713a;border-radius:9px;background:#090807;display:grid;place-items:center}
-.winner-animation-preview img,.winner-animation-preview video{width:100%;height:100%;object-fit:cover}
-.animation-preview-placeholder{padding:16px;color:var(--muted);font-size:11px;text-align:center}
-.winner-animation-copy h2{margin:7px 0;color:var(--gold2);font:600 21px Cinzel,serif}
-.winner-animation-copy p{color:#c3b39a;font-size:12px;line-height:1.6}
-.winner-animation-copy .btn{margin:5px 7px 5px 0}
-@media(max-width:650px){.winner-animation-option{grid-template-columns:1fr;gap:14px;padding:13px}.winner-animation-preview{height:260px;max-width:190px;margin:auto;width:100%}.winner-animation-copy h2{font-size:18px}}
-
-.pot-banner-winner-name{display:block;margin-top:5px;color:#fff0c2;font:600 16px Cinzel,serif;letter-spacing:.05em}
+/* Targeted additions: Young Stars section and persistent Search Tag setting. */
+.young-stars-heading{margin-top:30px}.search-tag-setting{align-items:flex-start;flex-wrap:wrap}.search-tag-copy{flex:1 1 220px}.search-tag-copy strong{color:var(--gold2);font-weight:700}.search-tag-controls{display:flex;align-items:center;gap:8px;flex:1 1 320px;max-width:520px}.search-tag-controls .field{min-width:0}.search-tag-controls .btn{white-space:nowrap}@media(max-width:650px){.search-tag-controls{width:100%;max-width:none}.search-tag-controls .btn{flex:0 0 auto}}

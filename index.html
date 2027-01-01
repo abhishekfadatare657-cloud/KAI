@@ -63,8 +63,8 @@
  <div class="toolbar"><input id="peopleSearch" class="field" placeholder="Search featured profiles…"><button class="btn btn-outline" id="potWinnersBtn">♛ Winners</button><button class="btn btn-gold" id="addPersonBtn">＋ Add Person</button></div>
  <div class="directory-note"><span>✦</span><div><b>THE FEATURED DIRECTORY</b><small>Curated international names · Non-ranked directory · 18+ section</small></div><strong id="featuredPeopleCount">20 PROFILES</strong></div>
  <div id="peopleGrid" class="profile-grid"><div class="empty-state">No profiles yet. Add your first person.</div></div>
- <div class="section-heading young-stars-heading"><div><span class="eyebrow">THE NEXT GENERATION</span><h2>Young Stars</h2><p>Adult public-figure profiles · 18+</p></div><strong id="youngStarsCount">20 PROFILES</strong></div>
- <div id="youngStarsGrid" class="profile-grid"></div>
+ <div class="section-heading young-stars-heading"><div><span class="eyebrow">THE NEXT GENERATION</span><h2>Young Stars</h2></div><strong id="youngStarsCount" class="status-chip">21 PROFILES</strong></div>
+ <div id="youngStarsGrid" class="profile-grid"><div class="empty-state">Young Stars profiles will appear here.</div></div>
  <div id="personDetail" class="panel hidden"></div>
 </section>
 
@@ -121,9 +121,10 @@
 <section class="page" id="page-settings">
  <div class="page-title"><span class="eyebrow">PERSONALISE YOUR REALM</span><h1>Settings & Control</h1><p>Manage appearance, privacy and local data.</p></div>
  <div class="settings-list">
+  <article class="settings-card search-tag-setting"><div class="search-tag-copy"><b>Search Tag</b><small>Append this saved tag to the performer name whenever Search Image is used on any People profile.</small><small>Currently saved: <strong id="savedSearchTag">No custom tag saved</strong></small></div><div class="search-tag-controls"><input id="searchTagInput" class="field" type="text" maxlength="120" placeholder="e.g. Portrait, HD pictures, Professional photos" aria-label="Custom image search tag"><button class="btn btn-outline" id="saveSearchTag" type="button">Save / Apply</button></div></article>
   <article class="settings-card"><div><b>Change Hero Banner</b><small>Choose a new image for the Home hero banner. The selection is saved on this device.</small></div><label class="btn btn-outline file-button">Choose Image<input id="heroBannerPicker" type="file" accept="image/*" hidden></label></article>
   <article class="settings-card"><div><b>Ambient motion</b><small>Animated petals, mist and subtle particles.</small></div><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></article>
-  <article class="settings-card"><div><b>Change Winner GIFs</b><small>Choose the animated background used only behind the current POT winner's full-screen inner profile.</small></div><button class="btn btn-outline" type="button" data-page="winner-animations">Choose Animation</button></article>
+  <article class="settings-card"><div><b>Change Winner GIFs</b><small>Choose the animated background used only on the current POT winner's full-screen inner profile. Your selection is saved on this device.</small><small id="potAnimationStatus" class="pot-setting-status">Default Golden Sakura animation</small></div><div class="pot-setting-actions"><label class="btn btn-outline file-button">Choose GIF / Video<input id="potAnimationPicker" type="file" accept="image/gif,video/mp4,video/webm,video/ogg" hidden></label><button class="btn btn-outline" id="potAnimationReset" type="button">Reset</button></div></article>
   <article class="settings-card"><div><b>Reduce motion</b><small>Limit background movement on this device.</small></div><label class="switch"><input id="reduceMotion" type="checkbox"><span></span></label></article>
   <article class="settings-card"><div><b>App Lock</b><small>Browser-side PIN gate. This is not device-level encryption.</small></div><label class="switch"><input id="lockToggle" type="checkbox"><span></span></label></article>
   <article class="settings-card"><div><b>Set / change PIN</b><small>Set a four-digit PIN for the KAI app gate.</small></div><button class="btn btn-outline" id="setPinBtn">Set PIN</button></article>
@@ -132,22 +133,6 @@
   <article class="settings-card"><div><b>Clear imported media</b><small>Permanently delete media stored in this browser's KAI library.</small></div><button class="btn btn-danger" id="clearMedia">Clear Media</button></article>
  </div>
  <p class="notice">Storage note: browser-managed data can be removed if browser/site data is cleared, the browser evicts storage, or the app is uninstalled. Export backups regularly. This PWA does not yet provide native Android private-file storage.</p>
-</section>
-
-
-<section class="page" id="page-winner-animations">
- <div class="page-title"><span class="eyebrow">POT CHAMPION PRESENTATION</span><h1>Change Winner GIFs</h1><p>Select the background animation shown exclusively behind the current POT winner's full-screen profile.</p></div>
- <div class="winners-toolbar"><button class="btn btn-outline" data-page="settings">← Back to Settings</button></div>
- <div class="winner-animation-options">
-  <article class="winner-animation-option" id="goldenSakuraOption">
-   <div class="winner-animation-preview"><img src="./assets/pot-golden-sakura.gif" alt="Golden Sakura cherry-tree branches animation preview"></div>
-   <div class="winner-animation-copy"><span class="eyebrow">DEFAULT ANIMATION</span><h2>Golden Cherry-Tree Branches</h2><p>Golden sakura leaves, warm illumination and subtle drifting particles.</p><button class="btn btn-gold" id="selectGoldenSakura" type="button">Use Golden Sakura</button></div>
-  </article>
-  <article class="winner-animation-option" id="customWinnerAnimationOption">
-   <div class="winner-animation-preview" id="customWinnerAnimationPreview"><div class="animation-preview-placeholder">Your uploaded animation preview</div></div>
-   <div class="winner-animation-copy"><span class="eyebrow">PERSONAL ANIMATION</span><h2>Custom Winner Animation</h2><p>Upload a GIF or short looping video. It is stored in KAI's local asset database.</p><label class="btn btn-outline file-button">Upload GIF / Video<input id="potAnimationPicker" type="file" accept="image/gif,video/mp4,video/webm,video/ogg" hidden></label><button class="btn btn-outline" id="potAnimationReset" type="button">Reset to Default</button><small id="potAnimationStatus" class="pot-setting-status">Default Golden Sakura animation</small></div>
-  </article>
- </div>
 </section>
 
 <section class="page" id="page-more"><div class="page-title"><span class="eyebrow">THE IMPERIAL MENU</span><h1>More</h1><p>Explore the other spaces in KAI.</p></div><div class="more-grid">
