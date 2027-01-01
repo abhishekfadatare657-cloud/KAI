@@ -132,6 +132,21 @@ function renderPotWinners(){const currentHost=$('#potCurrentWinner'),historyHost
 async function loadPotAnimation(){const id=localStorage.getItem(POT_ANIMATION_KEY);const saved=id?await getAssetURL(id):'';return saved||DEFAULT_POT_ANIMATION}
 async function applyPotDossierBackground(isWinner){const host=$('#potDossierBackground');if(!host)return;host.replaceChildren();if(!isWinner)return;const url=await loadPotAnimation();if(!url)return;const custom=localStorage.getItem(POT_ANIMATION_KEY);const row=custom?await request(assetStore().get(custom)):null;const mime=row?.mime||row?.blob?.type||'';if(mime.startsWith('video/')){const v=document.createElement('video');v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.setAttribute('aria-hidden','true');host.append(v);v.play().catch(()=>{})}else{const img=document.createElement('img');img.src=url;img.alt='';img.setAttribute('aria-hidden','true');host.append(img)}}
 async function refreshPotDossier(id){if(!dossierState)return;const winner=dossierState.kind==='person'&&dossierState.id===id&&isPotWinner(id);$('#kaiDossier')?.classList.toggle('pot-winner-dossier',winner);$('#potDossierBanner')?.classList.toggle('hidden',!winner);const awardButton=$('#potSetWinner');if(awardButton&&dossierState.kind==='person'&&dossierState.id===id){awardButton.classList.remove('hidden');awardButton.disabled=winner;awardButton.textContent=winner?'✓ Current POT Winner':'⚔ Make POT Winner'}if(dossierState.kind==='person'&&dossierState.id===id){$('#dossierSub').textContent=winner?'Current POT Champion · Featured profile':(people.find(p=>p.id===id)?.isDefault?'Featured profile':'Personal profile')}await applyPotDossierBackground(winner)}
+async function refreshPotDossier(id){
+  if(!dossierState)return;
+  const winner=dossierState.kind==='person'&&dossierState.id===id&&isPotWinner(id);
+  $('#kaiDossier')?.classList.toggle('pot-winner-dossier',winner);
+  const banner=$('#potDossierBanner');banner?.classList.toggle('hidden',!winner);
+  if(winner&&banner){
+    const person=people.find(p=>p.id===id),record=getPotHistory().find(r=>r.id===id&&r.current)||getPotHistory().find(r=>r.id===id);
+    banner.innerHTML=`<span aria-hidden="true">⚔</span><div><b>IMPERIAL POT CHAMPION</b><strong class="pot-banner-winner-name">${esc(person?.name||'Current Champion')}</strong><small>Edition ${esc(record?.edition||'—')} · ${esc(formatPotAwardDateTime(record?.awardedAt))}</small><small>Recognized as the current Pornstar of the Time · Imperial Katana Award</small></div><span aria-hidden="true">♛</span>`;
+  }
+  const awardButton=$('#potSetWinner');
+  if(awardButton&&dossierState.kind==='person'&&dossierState.id===id){awardButton.classList.remove('hidden');awardButton.disabled=winner;awardButton.textContent=winner?'✓ Current POT Winner':'⚔ Make POT Winner'}
+  if(dossierState.kind==='person'&&dossierState.id===id){$('#dossierSub').textContent=winner?'Current POT Champion · Featured profile':(people.find(p=>p.id===id)?.isDefault?'Featured profile':'Personal profile')}
+  await applyPotDossierBackground(winner);
+}
+function searchImage(name){const q=encodeURIComponent(name+' official portrait');window.open('https://www.google.com/search?tbm=isch&safe=active&q='+q,'_blank','noopener,noreferrer')}
 function updatePotAnimationStatus(){const status=$('#potAnimationStatus');if(status)status.textContent=localStorage.getItem(POT_ANIMATION_KEY)?'Custom winner animation saved':'Default Golden Sakura animation'}
 async function resetPotAnimation(){const id=localStorage.getItem(POT_ANIMATION_KEY);if(id){try{await request(assetStore('readwrite').delete(id))}catch(_){}const u=assetURLs.get(id);if(u)URL.revokeObjectURL(u);assetURLs.delete(id);localStorage.removeItem(POT_ANIMATION_KEY)}updatePotAnimationStatus();if(dossierState?.kind==='person')await refreshPotDossier(dossierState.id);showKaiToast('Default Golden Sakura animation restored.')}
 $('#potWinnersBtn')?.addEventListener('click',()=>{renderPotWinners();go('winners')});
@@ -297,6 +312,102 @@ document.addEventListener('click',async e=>{const am=e.target.closest('[data-ass
 $('#importComicBtn').onclick=()=>{const input=document.createElement('input');input.type='file';input.accept='application/pdf,.pdf';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;const id='comic-'+Date.now()+'-'+Math.random().toString(36).slice(2),key=assetId('pdf',id);try{await putAsset(key,file);comiex.push({id,type:'comics',title:file.name.replace(/\.pdf$/i,''),fileName:file.name,pdfAssetId:key,pdfSize:file.size,characterIds:[]});saveComiex();showKaiToast('Comic PDF imported and saved.')}catch(err){showKaiToast('Could not import PDF. Check available storage.')}};input.click()};
 // Existing comic cover action and comic profile navigation continue to work; add direct PDF attachment when cover is tapped on an unattached card.
 const oldOpenComicHandlerGuard=true;
+
+
+// Young Stars subsection and winner-animation selection page (additive; existing KAI data is retained).
+const KAI_YOUNG_STARS = ['Sweetie Fox','Lexi Luna','Alina Angel','Yasmina Khan','Martina Smeraldi','Jessica Sodi','Serenity Cox','Sisi Rose','Coco Lovelock','Lexi Lore','Mariana Martix','Elly Clutch','Sara Diamante','Rae Lil Black','Alanna Pow','Willow Ryder','Valentina Nappi','Ashby Winter','Zoey Uso','Skye Young'];
+function seedFeaturedPeople(){
+  const byName=new Map(people.map(p=>[(p.name||'').trim().toLowerCase(),p]));
+  FEATURED_PEOPLE.forEach((name,index)=>{
+    const key=name.toLowerCase();
+    if(!byName.has(key)){
+      const p={id:'kai-featured-'+String(index+1).padStart(2,'0'),name,note:'Featured profile',category:'Featured',isDefault:true,about:'Profile in KAI’s featured directory.'};
+      people.push(p);byName.set(key,p);
+    }else{
+      const p=byName.get(key);p.isDefault=true;p.category=p.category||'Featured';
+    }
+  });
+  KAI_YOUNG_STARS.forEach((name,index)=>{
+    const key=name.toLowerCase();let p=byName.get(key);
+    if(!p){
+      let newId='kai-young-star-'+String(index+1).padStart(2,'0');
+      while(people.some(existing=>existing.id===newId))newId+='-new';
+      p={id:newId,name,note:'Young Stars · Adult public-figure profile (18+)',category:'Young Stars',isDefault:true,isYoungStar:true,about:'Adult public-figure profile. Non-explicit profile information and media only.'};
+      people.push(p);byName.set(key,p);
+    }else{
+      p.isYoungStar=true;p.category='Young Stars';p.isDefault=true;
+      p.note=p.note||'Young Stars · Adult public-figure profile (18+)';
+      p.about=p.about||'Adult public-figure profile. Non-explicit profile information and media only.';
+    }
+  });
+  // Collapse legacy duplicate records for the 20 Young Stars by normalized name, retaining populated fields and remapping award references.
+  const youngKeys=new Set(KAI_YOUNG_STARS.map(n=>n.toLowerCase())),canonical=new Map(),idMap=new Map();
+  for(const p of people){
+    const key=(p.name||'').trim().toLowerCase();
+    if(!youngKeys.has(key))continue;
+    if(!canonical.has(key)){canonical.set(key,p);continue}
+    const keep=canonical.get(key);for(const [field,value] of Object.entries(p))if((keep[field]===undefined||keep[field]===null||keep[field]==='')&&value!==undefined)keep[field]=value;
+    idMap.set(p.id,keep.id);
+  }
+  if(idMap.size){
+    people=people.filter(p=>!idMap.has(p.id));
+    const current=getPotCurrent();if(idMap.has(current))localStorage.setItem(POT_CURRENT_KEY,idMap.get(current));
+    const history=getPotHistory().map(r=>idMap.has(r.id)?{...r,id:idMap.get(r.id)}:r);savePotHistory(history);
+  }
+  localStorage.setItem('kai_people',JSON.stringify(people));
+  const known=new Set(comiex.filter(x=>x.type==='characters').map(x=>(x.title||'').toLowerCase()));
+  COMIEX_CHARACTERS.forEach((name,index)=>{if(!known.has(name.toLowerCase()))comiex.push({id:'kai-character-'+String(index+1).padStart(2,'0'),type:'characters',title:name,note:'COMIEX character',isDefault:true,about:''})});
+  localStorage.setItem('kai_comiex',JSON.stringify(comiex));
+}
+async function renderPeople(){
+  const q=($('#peopleSearch')?.value||'').toLowerCase();
+  const ordinary=people.filter(p=>!p.isYoungStar&&(p.name||'').toLowerCase().includes(q));
+  const young=people.filter(p=>p.isYoungStar&&(p.name||'').toLowerCase().includes(q));
+  const count=$('#featuredPeopleCount');if(count)count.textContent=people.filter(p=>p.isDefault&&!p.isYoungStar).length+' PROFILES';
+  const youngCount=$('#youngStarsCount');if(youngCount)youngCount.textContent=people.filter(p=>p.isYoungStar).length+' PROFILES';
+  const cardMarkup=p=>{
+    const winner=isPotWinner(p.id);
+    return `<article class="profile-card kai-portrait-card ${winner?'pot-winner-card':''}">${winner?'<span class="pot-card-ribbon">⚔ POT CHAMPION</span><span class="pot-card-crown">♛</span><span class="pot-card-katana" aria-label="Golden katana trophy">⚔</span>':''}<button class="portrait-open" data-person-card="${esc(p.id)}" aria-label="Open ${esc(p.name)} profile"><div class="portrait-image" data-portrait-asset="${esc(p.portraitAssetId||'')}"><span>${esc((p.name||'?').split(' ').map(x=>x[0]).join('').slice(0,2))}</span></div><b>${esc(p.name)}</b>${winner?'<small class="pot-card-edition">WINNER EDITION · CURRENT POT WINNER</small>':''}</button><div class="portrait-actions"><button class="tiny" data-search-person="${esc(p.id)}">Search Image</button><button class="tiny" data-paste-person="${esc(p.id)}">Paste Image</button></div></article>`;
+  };
+  const mainGrid=$('#peopleGrid'),youngGrid=$('#youngStarsGrid');
+  if(mainGrid)mainGrid.innerHTML=ordinary.length?ordinary.map(cardMarkup).join(''):'<div class="empty-state">No profiles found.</div>';
+  if(youngGrid)youngGrid.innerHTML=young.length?young.map(cardMarkup).join(''):'<div class="empty-state">No Young Stars profiles found.</div>';
+  for(const p of [...ordinary,...young]){
+    const el=document.querySelector(`[data-person-card="${CSS.escape(p.id)}"] .portrait-image`);
+    const url=await getAssetURL(p.portraitAssetId);
+    if(el&&url){const img=document.createElement('img');img.src=url;img.alt=p.name;el.replaceChildren(img)}
+  }
+}
+async function renderWinnerAnimationPage(){
+  const status=$('#potAnimationStatus'),preview=$('#customWinnerAnimationPreview'),option=$('#customWinnerAnimationOption');
+  const id=localStorage.getItem(POT_ANIMATION_KEY);
+  const selected=!!id;
+  $('#goldenSakuraOption')?.classList.toggle('selected',!selected);
+  option?.classList.toggle('selected',selected);
+  if(status)status.textContent=selected?'Custom winner animation selected':'Default Golden Sakura animation selected';
+  if(preview){
+    preview.replaceChildren();
+    if(id){
+      const row=await request(assetStore().get(id));
+      const url=await getAssetURL(id);
+      if(url&&row){
+        if((row.mime||row.blob?.type||'').startsWith('video/')){
+          const v=document.createElement('video');v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;preview.append(v);v.play().catch(()=>{});
+        }else{const img=document.createElement('img');img.src=url;img.alt='Custom winner animation preview';preview.append(img)}
+      }else preview.textContent='Saved animation preview unavailable';
+    }else preview.innerHTML='<div class="animation-preview-placeholder">No custom animation selected</div>';
+  }
+}
+function searchImage(name){const q=encodeURIComponent(name+' official portrait');window.open('https://www.google.com/search?tbm=isch&safe=active&q='+q,'_blank','noopener,noreferrer')}
+function updatePotAnimationStatus(){
+  const status=$('#potAnimationStatus');
+  if(status)status.textContent=localStorage.getItem(POT_ANIMATION_KEY)?'Custom winner animation saved':'Default Golden Sakura animation selected';
+  if($('#customWinnerAnimationPreview'))renderWinnerAnimationPage();
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-page="winner-animations"]'))setTimeout(renderWinnerAnimationPage,0);
+  if(e.target.closest('#selectGoldenSakura'))resetPotAnimation();
+});
 
 init();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));

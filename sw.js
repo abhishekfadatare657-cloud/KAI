@@ -1,4 +1,4 @@
-const CACHE='kai-shell-v1-0-8';
+const CACHE='kai-shell-v1-0-9';
 const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./kai-mark.svg','./kai-hero.png','./assets/pot-golden-sakura.gif'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
